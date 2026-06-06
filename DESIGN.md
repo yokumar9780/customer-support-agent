@@ -50,21 +50,21 @@ Codebase-aligned runtime components:
 
 ```mermaid
 graph TB
-    User[User or Client]
-    Controller[ChatController\nPOST /api/chat]
-    Agent[SupportAgent]
-    ChatClient[Spring AI ChatClient]
-    LLM[Ollama LLM\nqwen2.5:3b]
-    Tools[OrderTools\n@Tool methods]
-    Service[OrderService]
-    Repo[OrderRepository]
-    DB[(PostgreSQL\norders table)]
+    User["User or Client"]
+    Controller["ChatController - POST /api/chat"]
+    Agent["SupportAgent"]
+    ChatClient["Spring AI ChatClient"]
+    LLM["Ollama LLM - qwen2.5 3b"]
+    Tools["OrderTools - Tool methods"]
+    Service["OrderService"]
+    Repo["OrderRepository"]
+    DB[("PostgreSQL - orders table")]
 
-    User -->|HTTP POST text/plain| Controller
+    User -->|"HTTP POST text/plain"| Controller
     Controller --> Agent
     Agent --> ChatClient
-    ChatClient <-->|prompt + tool calls| LLM
-    ChatClient -->|invokes| Tools
+    ChatClient <-->|"prompt + tool calls"| LLM
+    ChatClient -->|"invokes"| Tools
     Tools --> Service
     Service --> Repo
     Repo --> DB
