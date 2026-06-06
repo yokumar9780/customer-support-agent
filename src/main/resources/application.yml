@@ -31,5 +31,4 @@ spring:
 
 logging:
   level:
-    com.example.aiagent: DEBUG
-
+    com.ai.customer.support.agent: DEBUG
