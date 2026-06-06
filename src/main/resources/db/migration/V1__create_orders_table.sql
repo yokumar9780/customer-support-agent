@@ -1,0 +1,8 @@
+CREATE TABLE orders (
+    id UUID PRIMARY KEY,
+    customer_name VARCHAR(255) NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    amount NUMERIC(10, 2) NOT NULL,
+    refunded BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
